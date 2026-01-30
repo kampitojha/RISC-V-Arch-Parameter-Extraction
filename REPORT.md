@@ -2,7 +2,7 @@
 
 ## Model Details
 
-- **Model**: Antigravity (Google DeepMind)
+- **Model**: Google DeepMind
 - **Context Length**: Multi-turn conversation context
 - **Description**: Agentic AI coding assistant specializing in technical analysis and structured data extraction.
 
