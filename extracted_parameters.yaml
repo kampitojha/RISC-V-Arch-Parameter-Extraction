@@ -1,0 +1,64 @@
+# Extracted Architectural Parameters from RISC-V ISA Manual
+
+- name: Cache Block Alignment
+  description: Alignment requirement for cache blocks in memory.
+  type: Fixed Constraint
+  value: Naturally aligned power-of-two (NAPOT)
+  source: Privileged Spec 19.3.1
+  quote: "contiguous, naturally aligned power-of-two (or NAPOT) range of memory locations"
+
+- name: Cache Capacity
+  description: Total data storage size of the cache.
+  type: Implementation Specific
+  source: Privileged Spec 19.3.1
+  quote: "The capacity and organization of a cache ... are both implementation-specific"
+
+- name: Cache Organization
+  description: Internal structure (associativity, sets, etc.) of the cache.
+  type: Implementation Specific
+  source: Privileged Spec 19.3.1
+  quote: "The capacity and organization of a cache ... are both implementation-specific"
+
+- name: Cache Block Size
+  description: Size of an individual cache line/block.
+  type: Implementation Specific
+  source: Privileged Spec 19.3.1
+  quote: "the size of a cache block are both implementation-specific"
+
+- name: Cache Block Size Uniformity
+  description: Constraint on cache block sizes when CMO extensions are present.
+  type: Conditional Constraint
+  condition: "Initial set of CMO extensions"
+  value: Uniform throughout the system
+  source: Privileged Spec 19.3.1
+  quote: "In the initial set of CMO extensions, the size of a cache block shall be uniform throughout the system."
+
+- name: CSR Address Space
+  description: Total addressing space available for CSRs.
+  type: Fixed Constraint
+  value: 12-bit encoding (csr[11:0]) / 4096 CSRs
+  source: Privileged Spec 2.1
+  quote: "sets aside a 12-bit encoding space (csr[11:0]) for up to 4,096 CSRs"
+
+- name: CSR Access Control Encoding
+  description: Location of bits encoding read/write accessibility.
+  type: Fixed Layout
+  value: Bits [11:8]
+  source: Privileged Spec 2.1
+  quote: "upper 4 bits of the CSR address (csr[11:8]) are used to encode the read and write accessibility"
+
+- name: Read/Write Indicator
+  description: Encoding for R/W vs Read-Only permissions.
+  type: Fixed Encoding
+  value: |
+    00, 01, 10: Read/Write
+    11: Read-Only
+  source: Privileged Spec 2.1
+  quote: "The top two bits (csr[11:10]) indicate whether the register is read/write (00,01, or 10) or read-only (11)."
+
+- name: Privilege Level Encoding
+  description: Location of bits encoding the lowest required privilege level.
+  type: Fixed Layout
+  value: Bits [9:8]
+  source: Privileged Spec 2.1
+  quote: "The next two bits (csr[9:8]) encode the lowest privilege level"
